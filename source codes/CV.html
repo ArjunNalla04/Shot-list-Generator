@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arjun | Videographer & Visual Storyteller</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #e63946;
+      --dark: #1d1d1d;
+      --light: #f1faee;
+      --gray: #a8a8a8;
+      --bg: #0f0f0f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 15, 15, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(230, 57, 70, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 8rem 5% 6rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      line-height: 0.95;
+      background: linear-gradient(90deg, #ffffff, var(--primary), #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* About */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1.15rem;
+      color: #ddd;
+      margin-bottom: 1.5rem;
+    }
+
+    .highlight {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Skills */
+    #skills {
+      background: linear-gradient(to bottom, #0f0f0f, #161616);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(230,57,70,0.12);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(230,57,70,0.12);
+    }
+
+    .skill-card i {
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Video Overlay / Showcase */
+    #video-showcase {
+      background: #000;
+      padding: 10rem 5% 8rem;
+    }
+
+    .video-container {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.8);
+    }
+
+    .video-container iframe,
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .overlay-text {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 3rem;
+      pointer-events: none;
+    }
+
+    .overlay-text h3 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Contact */
+    #contact {
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 3rem 0 4rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      border: 2px solid var(--primary);
+    }
+
+    .contact-btn:hover {
+      background: transparent;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(230,57,70,0.35);
+    }
+
+    .contact-btn.outline {
+      background: transparent;
+    }
+
+    .contact-btn.outline:hover {
+      background: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem;
+      color: var(--gray);
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media (max-width: 900px) {
+      #about {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      h1 { font-size: 4.5rem; }
+      h2 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">ARJUN</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#video-showcase">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="about">
+    <div>
+      <h1>Hi, I'm Arjun</h1>
+    </div>
+    <div class="about-text">
+      <p>I am a videographer specializing in visual storytelling using the EEE approach — Establish, Essence, and Environment. I focus on establishing the story, capturing its true essence, and using the environment to create depth and emotion, turning real moments into meaningful cinematic narratives.</p>
+      <p>Currently based in <strong>Punjab</strong>, available worldwide.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills & Tools</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i class="fas fa-video"></i>
+        <h3>Cinematography</h3>
+        <p>Sony A6700</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-cut"></i>
+        <h3>Editing</h3>
+        <p>DaVinci Resolve Studio</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-palette"></i>
+        <h3>Color Grading</h3>
+        <p>DaVinci Resolve • LUT creation • HDR workflows</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-camera-retro"></i>
+        <h3>Drone & Motion</h3>
+        <p>• Gimbal operation • Basic After Effects motion</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-lightbulb"></i>
+        <h3>Lighting</h3>
+        <p>• Practical lighting • Cinematic setups</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="video-showcase">
+    <h2>Selected Work</h2>
+    <div class="video-container">
+      <!-- Replace with YOUR best recent project -->
+      <iframe 
+        src="https://youtu.be/A6l1HYkc89A" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen>
+      </iframe>
+      <!-- Optional overlay text -->
+      <div class="overlay-text">
+        <h3>Brand Film – "Legacy"</h3>
+        <p>Client • 2025 • 4K • DaVinci Resolve</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let's Create Something Together</h2>
+    <p style="font-size: 1.3rem; max-width: 600px; margin: 0 auto 3rem; color: #ccc;">
+      Whether it's a short film, commercial project, music video or wedding — I'm currently booking for Q2–Q4 2026.
+    </p>
+
+    <div class="contact-links">
+      <a href="mailto:nallasomendraarjun@gmail.com" class="contact-btn">
+        <i class="fas fa-envelope"></i> Email Me
+      </a>
+      <a href="https://instagram.com/yourusername" target="_blank" class="contact-btn">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <a href="https://youtube.com/@yourchannel" target="_blank" class="contact-btn">
+        <i class="fab fa-youtube"></i> YouTube
+      </a>
+      <a href="https://wa.me/919876543210" target="_blank" class="contact-btn outline">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Nalla Somendra Arjun • All rights reserved
+  </footer>
+
+</body>
+</html>

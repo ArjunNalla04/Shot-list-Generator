@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern UI Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Drag & Drop Area */
+        .drop-zone {
+            border: 3px dashed #667eea;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f8f9ff;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .drop-zone.drag-over {
+            background: #e8ebff;
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        .draggable-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 5px;
+            cursor: move;
+            display: inline-block;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            user-select: none;
+        }
+
+        .draggable-item:hover {
+            transform: scale(1.05);
+        }
+
+        .draggable-item.dragging {
+            opacity: 0.5;
+        }
+
+        /* Selection Area */
+        .selection-area {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .selectable-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .selectable-item:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .selectable-item.selected {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Contextual Tools */
+        .contextual-menu {
+            position: absolute;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            padding: 8px;
+            display: none;
+            z-index: 1000;
+            min-width: 150px;
+        }
+
+        .contextual-menu.active {
+            display: block;
+            animation: popIn 0.2s ease-out;
+        }
+
+        .contextual-menu button {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+            font-size: 14px;
+        }
+
+        .contextual-menu button:hover {
+            background: #f0f0f0;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        .overlay-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: scaleIn 0.3s ease-out;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f0f0f0;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: #e0e0e0;
+            transform: rotate(90deg);
+        }
+
+        /* Inlay */
+        .inlay-container {
+            position: relative;
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 150px;
+        }
+
+        .inlay {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 200px;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .inlay.active {
+            opacity: 1;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        /* Virtual Pages */
+        .virtual-pages {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .page-tabs {
+            display: flex;
+            background: #f8f9ff;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .page-tab {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+        }
+
+        .page-tab:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .page-tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .page-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(20px) translateY(-50%);
+            }
+            to {
+                transform: translateX(0) translateY(-50%);
+            }
+        }
+
+        .dropped-items {
+            margin-top: 15px;
+        }
+
+        .dropped-items .draggable-item {
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Modern Interactive UI Showcase</h1>
+            <p>Explore drag & drop, selection, contextual menus, overlays, inlays & virtual pages</p>
+        </div>
+
+        <div class="main-grid">
+            <!-- Drag & Drop Card -->
+            <div class="card">
+                <h2>🎯 Drag & Drop</h2>
+                <div style="margin-bottom: 15px;">
+                    <div class="draggable-item" draggable="true">Task Alpha</div>
+                    <div class="draggable-item" draggable="true">Task Beta</div>
+                    <div class="draggable-item" draggable="true">Task Gamma</div>
+                </div>
+                <div class="drop-zone">
+                    <p>Drop items here!</p>
+                    <div class="dropped-items"></div>
+                </div>
+            </div>
+
+            <!-- Direct Selection Card -->
+            <div class="card">
+                <h2>👆 Direct Selection</h2>
+                <p style="margin-bottom: 10px; font-size: 14px; color: #666;">Click items to select/deselect</p>
+                <div class="selection-area">
+                    <div class="selectable-item">Item 1</div>
+                    <div class="selectable-item">Item 2</div>
+                    <div class="selectable-item">Item 3</div>
+                    <div class="selectable-item">Item 4</div>
+                    <div class="selectable-item">Item 5</div>
+                    <div class="selectable-item">Item 6</div>
+                </div>
+            </div>
+
+            <!-- Contextual Tools Card -->
+            <div class="card">
+                <h2>🔧 Contextual Tools</h2>
+                <p style="margin-bottom: 15px; font-size: 14px; color: #666;">Right-click anywhere in the box below</p>
+                <div class="selection-area" id="contextArea" style="min-height: 150px; display: flex; align-items: center; justify-content: center;">
+                    <p style="color: #999;">Right-click here to see contextual menu</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay & Inlay Row -->
+        <div class="main-grid">
+            <div class="card">
+                <h2>🪟 Overlay Modal</h2>
+                <p style="margin-bottom: 15px; color: #666;">Click to open a modal overlay</p>
+                <button class="btn" id="openOverlay">Open Overlay</button>
+            </div>
+
+            <div class="card">
+                <h2>📌 Inlay Panel</h2>
+                <div class="inlay-container">
+                    <p>Hover or click the button to reveal inlay</p>
+                    <button class="btn" id="toggleInlay" style="margin-top: 15px;">Toggle Inlay</button>
+                    <div class="inlay" id="inlay">
+                        <h3 style="margin-bottom: 10px; font-size: 16px;">Quick Info</h3>
+                        <p style="font-size: 14px; color: #666;">This is an inlay panel with contextual information!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Virtual Pages -->
+        <div class="card" style="grid-column: 1 / -1;">
+            <h2>📄 Virtual Pages</h2>
+            <div class="virtual-pages">
+                <div class="page-tabs">
+                    <button class="page-tab active" data-page="1">Dashboard</button>
+                    <button class="page-tab" data-page="2">Analytics</button>
+                    <button class="page-tab" data-page="3">Settings</button>
+                </div>
+                <div class="page-content active" id="page1">
+                    <h3 style="margin-bottom: 15px;">Dashboard Overview</h3>
+                    <p>Welcome to the dashboard! This virtual page system allows seamless navigation without page reloads.</p>
+                    <div style="margin-top: 20px; padding: 20px; background: #f8f9ff; border-radius: 8px;">
+                        <strong>Key Metrics:</strong> Performance is up 23% this quarter!
+                    </div>
+                </div>
+                <div class="page-content" id="page2">
+                    <h3 style="margin-bottom: 15px;">Analytics</h3>
+                    <p>View detailed analytics and insights about your data.</p>
+                    <div style="margin-top: 20px; padding: 20px; background: #f8f9ff; border-radius: 8px;">
+                        <strong>Total Users:</strong> 1,234<br>
+                        <strong>Engagement Rate:</strong> 67%<br>
+                        <strong>Conversion:</strong> 12.5%
+                    </div>
+                </div>
+                <div class="page-content" id="page3">
+                    <h3 style="margin-bottom: 15px;">Settings</h3>
+                    <p>Configure your preferences and account settings.</p>
+                    <div style="margin-top: 20px;">
+                        <label style="display: block; margin-bottom: 10px;">
+                            <input type="checkbox" style="margin-right: 8px;">Enable notifications
+                        </label>
+                        <label style="display: block; margin-bottom: 10px;">
+                            <input type="checkbox" style="margin-right: 8px;" checked>Dark mode
+                        </label>
+                        <label style="display: block;">
+                            <input type="checkbox" style="margin-right: 8px;">Auto-save
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Modal -->
+    <div class="overlay" id="overlay">
+        <div class="overlay-content">
+            <button class="close-btn" id="closeOverlay">×</button>
+            <h2 style="margin-bottom: 20px; color: #667eea;">Modal Overlay</h2>
+            <p style="margin-bottom: 20px; line-height: 1.6;">This is a beautiful modal overlay with backdrop blur. It's perfect for showing important information, forms, or confirmations without navigating away from the current context.</p>
+            <button class="btn">Confirm Action</button>
+        </div>
+    </div>
+
+    <!-- Contextual Menu -->
+    <div class="contextual-menu" id="contextMenu">
+        <button onclick="alert('Copy action!')">📋 Copy</button>
+        <button onclick="alert('Paste action!')">📄 Paste</button>
+        <button onclick="alert('Delete action!')">🗑️ Delete</button>
+        <button onclick="alert('Properties opened!')">⚙️ Properties</button>
+    </div>
+
+    <script>
+        // Drag & Drop Implementation
+        const draggables = document.querySelectorAll('.draggable-item');
+        const dropZone = document.querySelector('.drop-zone');
+        const droppedItems = document.querySelector('.dropped-items');
+
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', () => {
+                draggable.classList.add('dragging');
+            });
+
+            draggable.addEventListener('dragend', () => {
+                draggable.classList.remove('dragging');
+            });
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            const dragging = document.querySelector('.dragging');
+            if (dragging) {
+                const clone = dragging.cloneNode(true);
+                clone.draggable = false;
+                droppedItems.appendChild(clone);
+            }
+        });
+
+        // Selection Implementation
+        const selectables = document.querySelectorAll('.selectable-item');
+        selectables.forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('selected');
+            });
+        });
+
+        // Contextual Menu Implementation
+        const contextArea = document.getElementById('contextArea');
+        const contextMenu = document.getElementById('contextMenu');
+
+        contextArea.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            contextMenu.style.left = e.pageX + 'px';
+            contextMenu.style.top = e.pageY + 'px';
+            contextMenu.classList.add('active');
+        });
+
+        document.addEventListener('click', () => {
+            contextMenu.classList.remove('active');
+        });
+
+        // Overlay Implementation
+        const overlay = document.getElementById('overlay');
+        const openOverlayBtn = document.getElementById('openOverlay');
+        const closeOverlayBtn = document.getElementById('closeOverlay');
+
+        openOverlayBtn.addEventListener('click', () => {
+            overlay.classList.add('active');
+        });
+
+        closeOverlayBtn.addEventListener('click', () => {
+            overlay.classList.remove('active');
+        });
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.classList.remove('active');
+            }
+        });
+
+        // Inlay Implementation
+        const inlay = document.getElementById('inlay');
+        const toggleInlayBtn = document.getElementById('toggleInlay');
+
+        toggleInlayBtn.addEventListener('click', () => {
+            inlay.classList.toggle('active');
+        });
+
+        // Virtual Pages Implementation
+        const pageTabs = document.querySelectorAll('.page-tab');
+        const pageContents = document.querySelectorAll('.page-content');
+
+        pageTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const pageNum = tab.getAttribute('data-page');
+                
+                pageTabs.forEach(t => t.classList.remove('active'));
+                pageContents.forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById('page' + pageNum).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

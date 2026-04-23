@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Learning Section</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0B1D25 0%, #1a3a45 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(11, 29, 37, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1CAFAA 0%, #6FE7DD 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .card-title {
+            color: #0B1D25;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            margin-bottom: 24px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 8px 30px rgba(11, 29, 37, 0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .video-control-btn {
+            background: rgba(28, 175, 170, 0.1);
+            border: 2px solid #1CAFAA;
+            color: #1CAFAA;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .video-control-btn:hover {
+            background: #1CAFAA;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(28, 175, 170, 0.3);
+        }
+
+        .video-control-btn.active {
+            background: linear-gradient(135deg, #1CAFAA 0%, #6FE7DD 100%);
+            color: white;
+        }
+
+        .video-analysis {
+            background: rgba(28, 175, 170, 0.05);
+            border: 1px solid rgba(28, 175, 170, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .analysis-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .analysis-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1CAFAA 0%, #6FE7DD 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .analysis-title {
+            color: #0B1D25;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .analysis-content {
+            color: #4b5563;
+            line-height: 1.8;
+        }
+
+        .analysis-content p {
+            margin-bottom: 8px;
+        }
+
+        .analysis-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .analysis-tag {
+            background: rgba(28, 175, 170, 0.1);
+            color: #1CAFAA;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .timestamp-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timestamp-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timestamp-item:hover {
+            background: rgba(28, 175, 170, 0.08);
+        }
+
+        .timestamp-time {
+            background: linear-gradient(135deg, #1CAFAA 0%, #6FE7DD 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .timestamp-text {
+            flex: 1;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        .timestamp-text strong {
+            color: #0B1D25;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .notes-area {
+            width: 100%;
+            min-height: 150px;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .notes-area:focus {
+            outline: none;
+            border-color: #1CAFAA;
+            box-shadow: 0 0 0 4px rgba(28, 175, 170, 0.1);
+        }
+
+        .save-notes-btn {
+            background: linear-gradient(135deg, #1CAFAA 0%, #6FE7DD 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .save-notes-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(28, 175, 170, 0.4);
+        }
+
+        .quiz-question {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .question-text {
+            color: #0B1D25;
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            background: rgba(28, 175, 170, 0.05);
+            border: 2px solid #e5e7eb;
+            padding: 12px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #4b5563;
+        }
+
+        .quiz-option:hover {
+            border-color: #1CAFAA;
+            background: rgba(28, 175, 170, 0.1);
+        }
+
+        .quiz-option.selected {
+            border-color: #1CAFAA;
+            background: rgba(28, 175, 170, 0.15);
+            color: #1CAFAA;
+            font-weight: 600;
+        }
+
+        .submit-quiz-btn {
+            background: linear-gradient(135deg, #1CAFAA 0%, #6FE7DD 100%);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(28, 175, 170, 0.4);
+        }
+
+        h4 {
+            color: #0B1D25;
+            margin-bottom: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .video-controls {
+                flex-direction: column;
+            }
+
+            .video-control-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .video-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Video Learning Section -->
+        <div class="video-section">
+            <div class="card-header">
+                <div class="card-icon">🎥</div>
+                <h3 class="card-title">Interactive Video Learning</h3>
+            </div>
+
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube.com/embed/RBSGKlAvoiM" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-controls">
+                <button class="video-control-btn active" onclick="showVideoTab('analysis')">
+                    📊 AI Analysis
+                </button>
+                <button class="video-control-btn" onclick="showVideoTab('timestamps')">
+                    ⏱️ Key Moments
+                </button>
+                <button class="video-control-btn" onclick="showVideoTab('notes')">
+                    📝 My Notes
+                </button>
+                <button class="video-control-btn" onclick="showVideoTab('quiz')">
+                    🎯 Practice Quiz
+                </button>
+            </div>
+
+            <!-- Analysis Tab -->
+            <div id="analysis-tab" class="tab-content active">
+                <div class="video-analysis">
+                    <div class="analysis-header">
+                        <div class="analysis-icon">🧠</div>
+                        <h4 class="analysis-title">AI-Powered Content Analysis</h4>
+                    </div>
+                    <div class="analysis-content">
+                        <p><strong>Topic:</strong> Introduction to Data Structures & Algorithms</p>
+                        <p><strong>Difficulty Level:</strong> Intermediate</p>
+                        <p><strong>Estimated Learning Time:</strong> 45 minutes</p>
+                        <p style="margin-top: 12px;"><strong>Key Concepts Covered:</strong></p>
+                        <p>This video provides a comprehensive introduction to fundamental data structures including arrays, linked lists, stacks, and queues. The instructor explains time complexity analysis and provides real-world applications for each structure. Perfect for students preparing for coding interviews or building foundational CS knowledge.</p>
+                    </div>
+                    <div class="analysis-tags">
+                        <span class="analysis-tag">Data Structures</span>
+                        <span class="analysis-tag">Algorithms</span>
+                        <span class="analysis-tag">Programming</span>
+                        <span class="analysis-tag">CS Fundamentals</span>
+                    </div>
+                </div>
+
+                <div class="video-analysis">
+                    <div class="analysis-header">
+                        <div class="analysis-icon">💡</div>
+                        <h4 class="analysis-title">Learning Recommendations</h4>
+                    </div>
+                    <div class="analysis-content">
+                        <p>✅ Watch at 1.25x speed to optimize learning time</p>
+                        <p>✅ Pause at 12:30 and 28:45 to practice the examples</p>
+                        <p>✅ Take notes on Big O notation explanations</p>
+                        <p>✅ Complete the practice quiz after watching</p>
+                        <p>✅ Review linked list implementation in your IDE</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timestamps Tab -->
+            <div id="timestamps-tab" class="tab-content">
+                <ul class="timestamp-list">
+                    <li class="timestamp-item" onclick="alert('Jump to 0:00 in video player')">
+                        <div class="timestamp-time">0:00</div>
+                        <div class="timestamp-text">
+                            <strong>Introduction</strong>
+                            Overview of data structures and their importance in programming
+                        </div>
+                    </li>
+                    <li class="timestamp-item" onclick="alert('Jump to 5:20 in video player')">
+                        <div class="timestamp-time">5:20</div>
+                        <div class="timestamp-text">
+                            <strong>Arrays Explained</strong>
+                            Understanding array structure, indexing, and time complexity
+                        </div>
+                    </li>
+                    <li class="timestamp-item" onclick="alert('Jump to 12:30 in video player')">
+                        <div class="timestamp-time">12:30</div>
+                        <div class="timestamp-text">
+                            <strong>Linked Lists</strong>
+                            Node structure, pointers, and comparison with arrays
+                        </div>
+                    </li>
+                    <li class="timestamp-item" onclick="alert('Jump to 22:15 in video player')">
+                        <div class="timestamp-time">22:15</div>
+                        <div class="timestamp-text">
+                            <strong>Stacks & Queues</strong>
+                            LIFO and FIFO principles with practical examples
+                        </div>
+                    </li>
+                    <li class="timestamp-item" onclick="alert('Jump to 35:40 in video player')">
+                        <div class="timestamp-time">35:40</div>
+                        <div class="timestamp-text">
+                            <strong>Big O Notation</strong>
+                            Understanding time and space complexity analysis
+                        </div>
+                    </li>
+                    <li class="timestamp-item" onclick="alert('Jump to 42:00 in video player')">
+                        <div class="timestamp-time">42:00</div>
+                        <div class="timestamp-text">
+                            <strong>Conclusion & Next Steps</strong>
+                            Summary and recommended resources for further learning
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Notes Tab -->
+            <div id="notes-tab" class="tab-content">
+                <h4>Your Video Notes</h4>
+                <textarea class="notes-area" placeholder="Take notes while watching the video...
+
+Example:
+- Arrays: O(1) access time
+- Linked lists: Better for insertions
+- Stacks: LIFO - Last In First Out"></textarea>
+                <button class="save-notes-btn" onclick="saveNotes()">💾 Save Notes</button>
+            </div>
+
+            <!-- Quiz Tab -->
+            <div id="quiz-tab" class="tab-content">
+                <h4>Test Your Understanding</h4>
+                
+                <div class="quiz-question">
+                    <div class="question-text">1. What is the time complexity of accessing an element in an array by index?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this)">A) O(n)</div>
+                        <div class="quiz-option" onclick="selectOption(this)">B) O(1)</div>
+                        <div class="quiz-option" onclick="selectOption(this)">C) O(log n)</div>
+                        <div class="quiz-option" onclick="selectOption(this)">D) O(n²)</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-text">2. Which data structure follows the LIFO (Last In First Out) principle?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this)">A) Queue</div>
+                        <div class="quiz-option" onclick="selectOption(this)">B) Array</div>
+                        <div class="quiz-option" onclick="selectOption(this)">C) Stack</div>
+                        <div class="quiz-option" onclick="selectOption(this)">D) Linked List</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-text">3. What advantage do linked lists have over arrays?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this)">A) Faster access by index</div>
+                        <div class="quiz-option" onclick="selectOption(this)">B) Dynamic size and efficient insertions</div>
+                        <div class="quiz-option" onclick="selectOption(this)">C) Less memory usage</div>
+                        <div class="quiz-option" onclick="selectOption(this)">D) Simpler implementation</div>
+                    </div>
+                </div>
+
+                <button class="submit-quiz-btn" onclick="submitVideoQuiz()">Submit Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Video tab switching
+        function showVideoTab(tabName) {
+            // Hide all tab contents
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.video-control-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Quiz option selection
+        function selectOption(element) {
+            // Remove selected class from siblings
+            const siblings = element.parentElement.querySelectorAll('.quiz-option');
+            siblings.forEach(sibling => sibling.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+        }
+
+        // Submit quiz
+        function submitVideoQuiz() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let answered = 0;
+            let correct = 0;
+            
+            // Correct answers: B, C, B
+            const correctAnswers = ['B) O(1)', 'C) Stack', 'B) Dynamic size and efficient insertions'];
+            
+            questions.forEach((question, index) => {
+                const selected = question.querySelector('.quiz-option.selected');
+                if (selected) {
+                    answered++;
+                    if (selected.textContent === correctAnswers[index]) {
+                        correct++;
+                    }
+                }
+            });
+            
+            if (answered < questions.length) {
+                alert('Please answer all questions before submitting!');
+                return;
+            }
+            
+            const score = Math.round((correct / questions.length) * 100);
+            let message = `Quiz Complete! 🎉\n\nYour Score: ${correct}/${questions.length} (${score}%)\n\n`;

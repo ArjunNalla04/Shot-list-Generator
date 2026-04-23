@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundWave - Your Music, Everywhere</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation - Consistency & Recognition */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🎵";
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        /* Feedback - Hover states */
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        nav a:focus {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        /* Hero Section - Visual Hierarchy */
+        .hero {
+            text-align: center;
+            padding: 6rem 5% 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Call to Action - Visibility & Affordance */
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .btn:focus {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+        }
+
+        /* Features - Grouping & Proximity */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        /* Stats Section - Mapping & Clarity */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 3rem 5%;
+            background: rgba(0, 0, 0, 0.2);
+            margin: 2rem 5%;
+            border-radius: 20px;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* Footer - Consistency */
+        footer {
+            text-align: center;
+            padding: 2rem 5%;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 4rem;
+        }
+
+        /* Animations - Feedback */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design - Flexibility */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Loading state feedback */
+        .btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation: Consistent positioning, clear labels -->
+    <nav role="navigation" aria-label="Main navigation">
+        <div class="logo">SoundWave</div>
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#login">Log In</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero: Clear visual hierarchy with primary message prominent -->
+    <section class="hero">
+        <h1>Your Music, Everywhere</h1>
+        <p class="subtitle">Stream millions of songs. Discover new artists. Create your perfect playlist.</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="handleCTA('start')">Start Free Trial</button>
+            <button class="btn btn-secondary" onclick="handleCTA('learn')">Learn More</button>
+        </div>
+    </section>
+
+    <!-- Features: Grouped by proximity, consistent card design -->
+    <section class="features" id="features">
+        <div class="feature-card">
+            <div class="feature-icon">🎧</div>
+            <h3>Unlimited Streaming</h3>
+            <p>Access over 70 million songs with crystal-clear audio quality. No ads, no limits.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Offline Listening</h3>
+            <p>Download your favorite tracks and listen anywhere, even without internet.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎵</div>
+            <h3>Personalized Playlists</h3>
+            <p>AI-powered recommendations based on your taste and listening habits.</p>
+        </div>
+    </section>
+
+    <!-- Stats: Clear mapping between numbers and meanings -->
+    <section class="stats">
+        <div class="stat">
+            <span class="stat-number">70M+</span>
+            <span class="stat-label">Songs Available</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">500M+</span>
+            <span class="stat-label">Active Users</span>
+        </div>
+        <div class="stat">
+            <span class="stat-number">4.8★</span>
+            <span class="stat-label">Average Rating</span>
+        </div>
+    </section>
+
+    <!-- Footer: Consistent with nav, clear information -->
+    <footer>
+        <p>&copy; 2025 SoundWave. All rights reserved. | Privacy Policy | Terms of Service</p>
+    </footer>
+
+    <script>
+        // Feedback: Provide clear responses to user actions
+        function handleCTA(action) {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            
+            // Visual feedback
+            btn.textContent = action === 'start' ? 'Loading...' : 'Opening...';
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.opacity = '1';
+                alert(action === 'start' 
+                    ? 'Welcome! Your free trial is starting...' 
+                    : 'Loading more information...');
+            }, 1000);
+        }
+
+        // Keyboard navigation support (Accessibility)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.activeElement.blur();
+            }
+        });
+    </script>
+</body>
+</html>
